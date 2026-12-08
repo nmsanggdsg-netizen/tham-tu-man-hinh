@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Thám Tử Màn Hình (1v1) - Bài 4: Truyền Thông Dự Án Trên Facebook (Công Dân Số 9)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-body: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --font-display: 'Nunito', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+
+      /* Bảng màu EdTech Tươi Sáng - Thân thiện HS THCS */
+      --bg-page: #EEF6FF;
+      --ink-900: #0F172A;
+      --ink-700: #334155;
+      --ink-500: #64748B;
+
+      /* Phe Xanh (Ban Biên Tập Xanh) */
+      --blue-surface: #EAF5FF;
+      --blue-border: #93C5FD;
+      --blue-500: #0284C7;
+      --blue-600: #0369A1;
+      --blue-100: #E0F2FE;
+
+      /* Phe Cam Đỏ (Ban Biên Tập Đỏ) */
+      --red-surface: #FFF1F3;
+      --red-border: #FDA4AF;
+      --red-500: #E11D48;
+      --red-600: #BE123C;
+      --red-100: #FFE4E6;
+
+      /* Xanh Lá Chuẩn & Vàng Nắng */
+      --green-500: #16A34A;
+      --green-600: #15803D;
+      --green-100: #DCFCE7;
+      --amber-500: #F59E0B;
+      --amber-600: #D97706;
+      --amber-100: #FEF3C7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #E0F2FE 0%, #F4F9FF 50%, #ECFDF5 100%);
+      color: var(--ink-900);
+      touch-action: manipulation;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= KHUNG CHÍNH 100dvh ================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* ================= THANH TIÊU ĐỀ TRÊN CÙNG ================= */
+    .top-bar {
+      height: 52px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border-bottom: 3px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .lesson-badge {
+      background: linear-gradient(135deg, #1877F2, #0284C7);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 #0369A1;
+    }
+
+    .app-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 900;
+      color: #0F172A;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .center-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-pill {
+      background: #F1F5F9;
+      border: 2px solid #CBD5E1;
+      color: #334155;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .timer-pill {
+      background: #FEF3C7;
+      border: 2px solid #FBBF24;
+      color: #B45309;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 14.5px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      box-shadow: 0 2px 0 #F59E0B;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-top {
+      height: 35px;
+      padding: 0 11px;
+      border-radius: 11px;
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      box-shadow: 0 3px 0 #CBD5E1;
+      color: var(--ink-700);
+      font-weight: 700;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.08s ease;
+    }
+    .btn-top:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #CBD5E1;
+    }
+
+    /* ================= THANH ĐUA TƯƠNG TÁC TRANG DỰ ÁN (VIRAL METER) ================= */
+    .viral-race-header {
+      height: 78px;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, #E0F2FE 0%, #FFFFFF 50%, #FFE4E6 100%);
+      border-bottom: 3px solid #CBD5E1;
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      align-items: center;
+      padding: 6px 16px;
+      gap: 12px;
+    }
+
+    .team-progress-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 7px 12px;
+      border: 2.5px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 3px 0 rgba(148, 163, 184, 0.24);
+    }
+
+    .team-progress-card.card-blue { border-color: var(--blue-border); }
+    .team-progress-card.card-red { border-color: var(--red-border); flex-direction: row-reverse; text-align: right; }
+
+    .av-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-blue .av-badge { background: var(--blue-100); border: 2px solid #38BDF8; }
+    .card-red .av-badge { background: var(--red-100); border: 2px solid #FB7185; }
+    .av-badge svg { width: 36px; height: 36px; }
+
+    .prog-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .prog-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .card-red .prog-top-line { flex-direction: row-reverse; }
+
+    .team-title-sm.t-blue { color: var(--blue-600); }
+    .team-title-sm.t-red { color: var(--red-600); }
+
+    .reach-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #F0FDF4;
+      color: #15803D;
+      border: 1.5px solid #86EFAC;
+      white-space: nowrap;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 11px;
+      background: #F1F5F9;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid #CBD5E1;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.42s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+    .card-blue .bar-fill { background: linear-gradient(90deg, #0284C7, #22C55E); }
+    .card-red .bar-fill { background: linear-gradient(90deg, #E11D48, #F59E0B); margin-left: auto; }
+
+    .center-vs-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .vs-circle {
+      background: linear-gradient(135deg, #FACC15, #F59E0B);
+      color: #78350F;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 3px 14px;
+      border-radius: 999px;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.15);
+    }
+
+    .match-score-mini {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-500);
+    }
+
+    /* ================= SÂN ĐẤU CHIA ĐÔI MÀN HÌNH IPAD 1v1 ================= */
+    .split-arena {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arena-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #94A3B8, #CBD5E1);
+      z-index: 18;
+      pointer-events: none;
+    }
+
+    .team-half {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px 12px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .team-half.half-blue { background: var(--blue-surface); padding-right: 18px; }
+    .team-half.half-red { background: var(--red-surface); padding-left: 18px; }
+
+    /* ================= CHẶNG 1: THÁM TỬ MÀN HÌNH SOI BÀI ĐĂNG FACEBOOK ================= */
+    .fb-post-shell {
+      flex: 1;
+      min-height: 0;
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 2.5px solid #CBD5E1;
+      box-shadow: 0 5px 0 rgba(148, 163, 184, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .half-blue .fb-post-shell { border-color: #7DD3FC; }
+    .half-red .fb-post-shell { border-color: #FDA4AF; }
+
+    .fb-guide-strip {
+      background: #F8FAFC;
+      border-bottom: 2px solid #E2E8F0;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-700);
+      flex-shrink: 0;
+    }
+
+    .bug-counter-chip {
+      background: #FEF3C7;
+      color: #B45309;
+      border: 1.5px solid #FBBF24;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 11.5px;
+    }
+    .bug-counter-chip.all-fixed {
+      background: #DCFCE7;
+      color: #15803D;
+      border-color: #4ADE80;
+    }
+
+    .fb-zones-container {
+      flex: 1;
+      min-height: 0;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+
+    /* Từng vùng trên bài đăng nháp để HS chạm kính lúp soi lỗi */
+    .fb-zone {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: 13px;
+      padding: 7px 11px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fb-zone:not(.is-fixed):active {
+      transform: scale(0.99);
+    }
+
+    .half-blue .fb-zone:not(.is-fixed):hover { border-color: #38BDF8; }
+    .half-red .fb-zone:not(.is-fixed):hover { border-color: #FB7185; }
+
+    .fb-zone.is-fixed {
+      background: #F0FDF4;
+      border-color: #4ADE80;
+      cursor: default;
+    }
+
+    .fb-zone.shake-safe {
+      background: #FFFBEB;
+      border-color: #F59E0B;
+      animation: shakeX 0.35s ease;
+    }
+
+    .zone-tag-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .fb-zone.is-fixed .zone-tag-icon {
+      background: #22C55E;
+      color: #FFFFFF;
+    }
+
+    .zone-body {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.8px;
+      line-height: 1.34;
+      color: var(--ink-900);
+    }
+    .zone-body strong {
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .fb-zone.is-fixed .zone-body {
+      color: #14532D;
+    }
+
+    .zone-action-pill {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #64748B;
+    }
+    .fb-zone.is-fixed .zone-action-pill {
+      background: #DCFCE7;
+      color: #15803D;
+      border: 1px solid #86EFAC;
+    }
+
+    /* Khung Tranh Minh Họa Sân Trường THCS Đổi Chai Nhựa Lấy Sen Đá */
+    .fb-illust-zone {
+      padding: 6px 10px;
+    }
+    .school-poster-svg {
+      width: 100%;
+      height: 82px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: block;
+    }
+
+    /* Thanh tương tác giả lập cuối bài đăng Facebook */
+    .fb-reactions-footer {
+      border-top: 1.5px solid #E2E8F0;
+      padding: 6px 12px;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-500);
+      flex-shrink: 0;
+    }
+
+    /* Popup Chọn Cách Sửa Lỗi Ngay Trong Nửa Màn Hình Của Đội Đó */
+    .fix-drawer-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 15;
+    }
+
+    .fix-drawer-card {
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 3px solid #0284C7;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22), 0 5px 0 #0369A1;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: popScale 0.16s ease;
+    }
+    .half-red .fix-drawer-card {
+      border-color: #E11D48;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22), 0 5px 0 #BE123C;
+    }
+
+    .fix-header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      background: #FEF3C7;
+      color: #B45309;
+      border: 1.5px solid #FBBF24;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .fix-prompt {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.32;
+    }
+
+    .fix-quote-bad {
+      background: #FFF1F2;
+      border-left: 4px solid #F43F5E;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #881337;
+    }
+
+    .fix-choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: #F8FAFC;
+      border: 2.5px solid #CBD5E1;
+      box-shadow: 0 3px 0 #CBD5E1;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+      line-height: 1.34;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .fix-choice-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #CBD5E1;
+    }
+
+    .fix-opt-tag {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #E0F2FE;
+      color: #0369A1;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .half-red .fix-opt-tag { background: #FFE4E6; color: #BE123C; }
+
+    /* ================= CHẶNG 2: CHIẾN DỊCH TRUYỀN THÔNG 360 (6 THỬ THÁCH ĐUA 1v1) ================= */
+    .campaign-card-shell {
+      flex: 1;
+      min-height: 0;
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 2.5px solid #CBD5E1;
+      box-shadow: 0 5px 0 rgba(148, 163, 184, 0.32);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow-y: auto;
+    }
+
+    .camp-q-badge {
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+    .half-red .camp-q-badge { background: #FFE4E6; color: #BE123C; }
+
+    .camp-visual-widget {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 13px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+
+    .camp-q-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.34;
+    }
+
+    .camp-opts-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ================= KHÓA KÍNH LÚP 2.0 GIÂY (ĐỘC LẬP TỪNG BÊN) ================= */
+    .freeze-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(241, 245, 249, 0.8);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 16;
+      padding: 16px;
+    }
+
+    .freeze-card {
+      background: #FFFFFF;
+      border: 3px solid #F59E0B;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14), 0 5px 0 #D97706;
+      border-radius: 20px;
+      padding: 14px 22px;
+      text-align: center;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: popScale 0.18s ease;
+    }
+
+    .freeze-sec {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 900;
+      color: #B45309;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.94); }
+      100% { transform: scale(1); }
+    }
+
+    /* ================= MODALS (LOBBY, VICTORY & BẢNG CHỐT KIẾN THỨC BÀI 4) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 24px;
+      border: 3px solid #E2E8F0;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22), 0 6px 0 #CBD5E1;
+      width: 100%;
+      max-width: 920px;
+      max-height: calc(100dvh - 26px);
+      overflow-y: auto;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      animation: popScale 0.22s ease;
+    }
+
+    .lobby-banner-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+      align-items: center;
+      background: linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+      border: 2px solid #BAE6FD;
+      border-radius: 18px;
+      padding: 12px 16px;
+    }
+
+    .kicker-pill {
+      display: inline-block;
+      background: #1877F2;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .lobby-main-title {
+      font-family: var(--font-display);
+      font-size: clamp(21px, 2.5vw, 27px);
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .lobby-subtitle {
+      font-size: 13.5px;
+      color: var(--ink-700);
+      line-height: 1.38;
+    }
+
+    .mode-cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mode-select-card {
+      background: #F8FAFC;
+      border: 2.5px solid #CBD5E1;
+      box-shadow: 0 3px 0 #CBD5E1;
+      border-radius: 16px;
+      padding: 10px 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mode-select-card.selected {
+      background: #EFF6FF;
+      border-color: #0284C7;
+      box-shadow: 0 3px 0 #0369A1;
+    }
+
+    .mode-select-card h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .mode-select-card p {
+      font-size: 12.5px;
+      color: var(--ink-500);
+      line-height: 1.32;
+    }
+
+    .lobby-teams-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .team-pick-panel {
+      border-radius: 18px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      border: 2.5px solid transparent;
+    }
+    .team-pick-panel.p-blue { background: var(--blue-surface); border-color: var(--blue-border); }
+    .team-pick-panel.p-red { background: var(--red-surface); border-color: var(--red-border); }
+
+    .mascot-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .mascot-btn {
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      box-shadow: 0 3px 0 #CBD5E1;
+      border-radius: 13px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .mascot-btn svg { width: 38px; height: 38px; }
+    .mascot-btn span { font-size: 11.5px; font-weight: 800; color: var(--ink-700); text-align: center; }
+
+    .p-blue .mascot-btn.selected { background: #E0F2FE; border-color: #0284C7; box-shadow: 0 3px 0 #0369A1; }
+    .p-red .mascot-btn.selected { background: #FFE4E6; border-color: #E11D48; box-shadow: 0 3px 0 #BE123C; }
+
+    .cta-green-big {
+      background: #16A34A;
+      color: #FFFFFF;
+      border: 2px solid #15803D;
+      box-shadow: 0 5px 0 #166534;
+      font-family: var(--font-display);
+      font-size: 18.5px;
+      font-weight: 900;
+      padding: 10px 28px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      align-self: center;
+    }
+    .cta-green-big:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #166534;
+    }
+
+    .cta-blue-big {
+      background: #0284C7;
+      color: #FFFFFF;
+      border: 2px solid #0369A1;
+      box-shadow: 0 5px 0 #075985;
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 800;
+      padding: 10px 22px;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Tabs Tổng kết */
+    .tabs-strip {
+      display: flex;
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 5px;
+      border-radius: 13px;
+      align-self: center;
+    }
+    .tab-item {
+      padding: 7px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-500);
+    }
+    .tab-item.active {
+      background: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    .win-hero-card {
+      border-radius: 18px;
+      padding: 14px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #E0F2FE, #F0F9FF);
+      border: 3px solid #38BDF8;
+    }
+    .win-hero-card.win-red {
+      background: linear-gradient(135deg, #FFE4E6, #FFF1F2);
+      border-color: #FB7185;
+    }
+
+    .summary-3-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .sum-box {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 15px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sum-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0284C7;
+    }
+    .sum-box p {
+      font-size: 12.5px;
+      color: var(--ink-700);
+      line-height: 1.38;
+    }
+
+    .pop-badge {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 15px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      animation: floatFade 0.8s ease-out forwards;
+    }
+    .pop-badge.good { background: #16A34A; color: #FFFFFF; box-shadow: 0 3px 0 #14532D; }
+    .pop-badge.bad { background: #F59E0B; color: #FFFFFF; box-shadow: 0 3px 0 #B45309; }
+
+    @keyframes floatFade {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+      30% { opacity: 1; transform: translate(-50%, -14px) scale(1.04); }
+      100% { opacity: 0; transform: translate(-50%, -42px) scale(0.95); }
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    @media (max-width: 820px) {
+      .lobby-banner-top, .mode-cards-2, .lobby-teams-row, .summary-3-cols {
+        grid-template-columns: 1fr;
+      }
+      .viral-race-header { grid-template-columns: 1fr 70px 1fr; padding: 6px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- THANH ĐẦU TRANG -->
+    <header class="top-bar">
+      <div class="brand-left">
+        <span class="lesson-badge">BÀI 4 • CÔNG DÂN SỐ 9</span>
+        <h1 class="app-title">🔍 Thám Tử Màn Hình</h1>
+      </div>
+
+      <div class="center-pills">
+        <span class="stage-pill" id="topModeLabel">Chặng 1 • Soi 4 lỗi bài đăng</span>
+        <span class="timer-pill">⏱ <span id="raceClock">00.0s</span></span>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn-top" id="btnSound">
+          <span id="soundIcon">🔊</span> Âm thanh
+        </button>
+        <button type="button" class="btn-top" id="btnOpenKnowledge">
+          📖 5 Bước viết bài
+        </button>
+        <button type="button" class="btn-top" id="btnOpenLobby">
+          ↻ Đổi chặng
+        </button>
+        <button type="button" class="btn-top" id="btnFullscreen" title="Toàn màn hình">
+          ⛶
+        </button>
+      </div>
+    </header>
+
+    <!-- THANH ĐUA CHỈ SỐ TƯƠNG TÁC TRANG FACEBOOK DỰ ÁN -->
+    <section class="viral-race-header">
+      <div class="team-progress-card card-blue">
+        <div class="av-badge" id="hudAvBlue"></div>
+        <div class="prog-info">
+          <div class="prog-top-line">
+            <span class="team-title-sm t-blue">PHE XANH • <span id="hudNameBlue">Thám Tử Cú Xanh</span></span>
+            <span class="reach-pill" id="reachBlue">👍 4 tương tác (0/4)</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="barBlue"></div></div>
+        </div>
+      </div>
+
+      <div class="center-vs-box">
+        <div class="vs-circle">1v1 VS</div>
+        <div class="match-score-mini">Tỉ số: <span style="color:var(--blue-600)" id="winsBlue">0</span> - <span style="color:var(--red-600)" id="winsRed">0</span></div>
+      </div>
+
+      <div class="team-progress-card card-red">
+        <div class="av-badge" id="hudAvRed"></div>
+        <div class="prog-info">
+          <div class="prog-top-line">
+            <span class="team-title-sm t-red">PHE ĐỎ • <span id="hudNameRed">Thám Tử Mèo Đỏ</span></span>
+            <span class="reach-pill" id="reachRed">👍 4 tương tác (0/4)</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="barRed"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SÂN ĐẤU ĐỐI KHÁNG CHIA ĐÔI MÀN HÌNH IPAD -->
+    <main class="split-arena">
+      <div class="arena-divider"></div>
+
+      <!-- NỬA TRÁI: PHE XANH -->
+      <section class="team-half half-blue" id="halfBlue">
+        <div id="mountBlue" style="flex:1;min-height:0;display:flex;flex-direction:column;"></div>
+        <div class="fix-drawer-overlay hidden" id="drawerBlue"></div>
+        <div class="freeze-overlay hidden" id="freezeBlue">
+          <div class="freeze-card">
+            <div style="font-size:28px">🔎🔒</div>
+            <div class="freeze-sec" id="freezeSecBlue">2.0s</div>
+            <div style="font-size:15px;font-weight:800;color:#B45309" id="freezeTitleBlue">Khóa kính lúp 2 giây!</div>
+            <div style="font-size:12.5px;color:var(--ink-500)" id="freezeMsgBlue">Phần này đã đúng chuẩn hoặc cách sửa chưa phù hợp.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NỬA PHẢI: PHE ĐỎ -->
+      <section class="team-half half-red" id="halfRed">
+        <div id="mountRed" style="flex:1;min-height:0;display:flex;flex-direction:column;"></div>
+        <div class="fix-drawer-overlay hidden" id="drawerRed"></div>
+        <div class="freeze-overlay hidden" id="freezeRed">
+          <div class="freeze-card">
+            <div style="font-size:28px">🔎🔒</div>
+            <div class="freeze-sec" id="freezeSecRed">2.0s</div>
+            <div style="font-size:15px;font-weight:800;color:#B45309" id="freezeTitleRed">Khóa kính lúp 2 giây!</div>
+            <div style="font-size:12.5px;color:var(--ink-500)" id="freezeMsgRed">Phần này đã đúng chuẩn hoặc cách sửa chưa phù hợp.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= SẢNH CHỜ (LOBBY) ================= -->
+  <div class="modal-backdrop" id="lobbyModal">
+    <div class="modal-box">
+      <div class="lobby-banner-top">
+        <div>
+          <span class="kicker-pill">📱 CÔNG DÂN SỐ LỚP 9 • BÀI 4: TRUYỀN THÔNG DỰ ÁN TRÊN FACEBOOK</span>
+          <h2 class="lobby-main-title">Thám Tử Màn Hình: Biên Tập Trang Dự Án</h2>
+          <p class="lobby-subtitle">
+            Hai đội cùng chia đôi màn hình iPad, thi <strong>soi lỗi & nâng cấp bài đăng Trang Facebook</strong> của lớp 9A sao cho thật cuốn hút, đủ 5 bước và bảo đảm an toàn thông tin cá nhân!
+          </p>
+        </div>
+        <!-- Minh họa trực quan học sinh THCS truyền thông dự án xanh -->
+        <div id="lobbyHeroSvg"></div>
+      </div>
+
+      <div class="mode-cards-2" id="modeCards">
+        <button type="button" class="mode-select-card selected" data-mode="detective">
+          <h4>🔍 Chặng 1: Thám Tử Soi 4 Lỗi Bài Đăng (HĐ 2.3)</h4>
+          <p>Chạm tìm đúng <strong>4 điểm chưa thu hút / mất an toàn</strong> trên bản nháp bài đăng CLB và chọn cách sửa đúng để tăng vọt lượt tương tác (chạm nhầm vùng chuẩn bị khóa 2 giây!).</p>
+        </button>
+        <button type="button" class="mode-select-card" data-mode="campaign">
+          <h4>🚀 Chặng 2: Chiến Dịch Truyền Thông 360° (6 câu)</h4>
+          <p>Đua tốc độ 1v1 toàn bài: Chọn phương tiện truyền thông, xếp 5 bước tạo Trang Facebook và đọc 4 chỉ số thống kê hiệu quả bài đăng.</p>
+        </button>
+      </div>
+
+      <div class="lobby-teams-row">
+        <div class="team-pick-panel p-blue">
+          <div style="font-family:var(--font-display);font-size:16.5px;font-weight:900;color:var(--blue-600)">
+            🧢 Ban Truyền Thông PHE XANH (Trái)
+          </div>
+          <div class="mascot-row-3" id="pickerBlue"></div>
+        </div>
+
+        <div class="team-pick-panel p-red">
+          <div style="font-family:var(--font-display);font-size:16.5px;font-weight:900;color:var(--red-600)">
+            ⛑️ Ban Truyền Thông PHE ĐỎ (Phải)
+          </div>
+          <div class="mascot-row-3" id="pickerRed"></div>
+        </div>
+      </div>
+
+      <button type="button" class="cta-green-big" id="btnStartDuel">
+        🔍 BẮT ĐẦU ĐẤU ĐỐI KHÁNG 1v1!
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL CHIẾN THẮNG & CHỐT KIẾN THỨC BÀI 4 ================= -->
+  <div class="modal-backdrop hidden" id="resultModal">
+    <div class="modal-box">
+      <div class="tabs-strip">
+        <button type="button" class="tab-item active" id="tabBtnWin">🏆 Kết Quả Đối Kháng</button>
+        <button type="button" class="tab-item" id="tabBtnGuide">📖 Chốt Kiến Thức Bài 4 (5 Bước & An Toàn)</button>
+      </div>
+
+      <!-- TAB 1: KẾT QUẢ -->
+      <div id="panelWin" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="win-hero-card" id="winHeroCard">
+          <div id="winMascotSvg" style="width:64px;height:64px"></div>
+          <h3 style="font-family:var(--font-display);font-size:25px;font-weight:900" id="winTitle">
+            🏆 PHE XANH VỀ ĐÍCH TRƯỚC!
+          </h3>
+          <p style="font-size:13.5px;font-weight:700;color:var(--ink-700)" id="winSubtitle">
+            Bài đăng Trang “Hành động xanh 9A” đã đạt chuẩn 5 bước và lan tỏa mạnh mẽ!
+          </p>
+        </div>
+
+        <div class="lobby-teams-row">
+          <div class="sum-box" style="border-color:#7DD3FC;background:#F0F9FF">
+            <h4 style="color:var(--blue-600)">🧢 Thành tích PHE XANH</h4>
+            <p>Tiến độ hoàn thành: <strong id="resProgBlue">4 / 4</strong></p>
+            <p>Mức tương tác đạt được: <strong id="resReachBlue">280 lượt</strong></p>
+            <p>Số lần khóa kính lúp (2s): <strong id="resMissBlue">0 lần</strong></p>
+          </div>
+          <div class="sum-box" style="border-color:#FDA4AF;background:#FFF1F2">
+            <h4 style="color:var(--red-600)">⛑️ Thành tích PHE ĐỎ</h4>
+            <p>Tiến độ hoàn thành: <strong id="resProgRed">3 / 4</strong></p>
+            <p>Mức tương tác đạt được: <strong id="resReachRed">185 lượt</strong></p>
+            <p>Số lần khóa kính lúp (2s): <strong id="resMissRed">1 lần</strong></p>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+          <button type="button" class="cta-blue-big" id="btnSeeGuide">
+            📖 Xem 5 Bước Viết Bài & Quy Tắc An Toàn
+          </button>
+          <button type="button" class="cta-green-big" id="btnRematch">
+            🔄 Đấu Lại Ván Mới
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: CHỐT KIẾN THỨC BÀI 4 -->
+      <div id="panelGuide" style="display:none;flex-direction:column;gap:12px;">
+        <h3 style="font-family:var(--font-display);font-size:20px;font-weight:900;text-align:center;color:#0F172A">
+          📌 Sổ Tay Truyền Thông Dự Án Học Tập Trên Facebook (Bài 4)
+        </h3>
+
+        <div class="summary-3-cols">
+          <div class="sum-box">
+            <h4>1. Năm bước viết bài thu hút</h4>
+            <p>
+              ① <strong>Tiêu đề hấp dẫn</strong> (dùng con số, câu hỏi gợi mở)<br/>
+              ② <strong>Giới thiệu dự án</strong> (tên, mục tiêu)<br/>
+              ③ <strong>Cung cấp thông tin</strong> (giờ, địa điểm, hoạt động cụ thể)<br/>
+              ④ <strong>Kêu gọi hành động</strong><br/>
+              ⑤ <strong>Khuyến khích chia sẻ</strong>
+            </p>
+          </div>
+          <div class="sum-box">
+            <h4>2. Tạo Trang & An toàn số</h4>
+            <p>
+              • <strong>Tạo Trang:</strong> Đăng nhập → Menu Trang → Nhập Tên, Hạng mục, Mô tả → Thêm Ảnh đại diện, Ảnh bìa → Quản lí Trang.<br/>
+              • <strong>An toàn:</strong> Không tự ý đăng SĐT/địa chỉ cá nhân người khác; ghi rõ nguồn ảnh; xin GV duyệt trước khi đăng.
+            </p>
+          </div>
+          <div class="sum-box">
+            <h4>3. Bốn chỉ số đánh giá hiệu quả</h4>
+            <p>
+              Xem trong <em>Công cụ chuyên nghiệp → Thông tin chi tiết</em>:<br/>
+              👍 <strong>Bày tỏ cảm xúc</strong><br/>
+              💬 <strong>Bình luận</strong> (hỏi đáp, góp ý)<br/>
+              🔁 <strong>Chia sẻ</strong> (giúp lan tỏa rộng)<br/>
+              👁️ <strong>Lượt xem / tiếp cận</strong>
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:12px">
+          <button type="button" class="btn-top" id="btnCloseModal">Đóng bảng</button>
+          <button type="button" class="cta-green-big" id="btnSwitchStageFromGuide" style="font-size:15.5px;padding:8px 20px">
+            🚀 Chọn Chặng Khác Tại Sảnh
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. TRANH MINH HỌA SVG TƯƠI SÁNG PHÙ HỢP LỨA TUỔI HỌC SINH THCS
+       ========================================================================= */
+    function getSchoolEcoPosterSvg() {
+      return `
+        <svg class="school-poster-svg" viewBox="0 0 440 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="440" height="105" rx="10" fill="url(#skyGrad)"/>
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="440" y2="105" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#DCFCE7"/>
+              <stop offset="55%" stop-color="#E0F2FE"/>
+              <stop offset="100%" stop-color="#FEF9C3"/>
+            </linearGradient>
+          </defs>
+          <!-- Đồi cỏ sân trường xanh mát -->
+          <path d="M0 78Q110 66 220 76T440 74V105H0Z" fill="#86EFAC"/>
+          <!-- Gian hàng Đổi Chai Nhựa Lấy Sen Đá -->
+          <rect x="24" y="34" width="126" height="52" rx="7" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+          <path d="M18 36L30 20H144L156 36Z" fill="#22C55E"/>
+          <path d="M42 20V36M72 20V36M102 20V36M132 20V36" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
+          <text x="87" y="52" text-anchor="middle" fill="#15803D" font-size="10.5" font-weight="800" font-family="sans-serif">GIAN HÀNG SỐNG XANH</text>
+          <!-- Chậu sen đá nhỏ xinh trên bàn -->
+          <rect x="42" y="69" width="18" height="12" rx="3" fill="#F97316"/>
+          <circle cx="51" cy="65" r="7" fill="#22C55E"/>
+          <circle cx="47" cy="67" r="4" fill="#4ADE80"/>
+          <circle cx="55" cy="67" r="4" fill="#4ADE80"/>
+          <!-- Chai nhựa sạch thu gom -->
+          <rect x="86" y="62" width="11" height="19" rx="3" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.5"/>
+          <rect x="89" y="58" width="5" height="4" fill="#0284C7"/>
+          <rect x="103" y="64" width="11" height="17" rx="3" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.5"/>
+          <rect x="106" y="60" width="5" height="4" fill="#0284C7"/>
+          <!-- Hai bạn học sinh THCS tươi tắn -->
+          <circle cx="192" cy="44" r="11" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <path d="M181 42C182 33 202 33 203 42Z" fill="#1E293B"/>
+          <circle cx="188.5" cy="44.5" r="1.5" fill="#0F172A"/>
+          <circle cx="195.5" cy="44.5" r="1.5" fill="#0F172A"/>
+          <path d="M189 48.5Q192 51 195 48.5" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>
+          <rect x="180" y="56" width="24" height="28" rx="7" fill="#0EA5E9"/>
+          <path d="M187 56L192 64L197 56" fill="#EF4444"/> <!-- Khăn quàng đỏ THCS -->
+
+          <circle cx="242" cy="45" r="11" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <path d="M231 44C231 33 253 33 253 44Z" fill="#1E293B"/>
+          <circle cx="238.5" cy="45" r="1.5" fill="#0F172A"/>
+          <circle cx="245.5" cy="45" r="1.5" fill="#0F172A"/>
+          <path d="M239 49Q242 51.5 245 49" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>
+          <rect x="230" y="57" width="24" height="27" rx="7" fill="#22C55E"/>
+          <path d="M237 57L242 65L247 57" fill="#EF4444"/>
+
+          <!-- Bảng thông điệp nổi bật bên phải -->
+          <rect x="278" y="20" width="144" height="64" rx="12" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+          <text x="350" y="40" text-anchor="middle" fill="#0284C7" font-size="11.5" font-weight="800" font-family="sans-serif">ĐỔI CHAI NHỰA SẠCH</text>
+          <text x="350" y="56" text-anchor="middle" fill="#16A34A" font-size="12.5" font-weight="900" font-family="sans-serif">NHẬN SEN ĐÁ XANH 🌱</text>
+          <text x="350" y="72" text-anchor="middle" fill="#64748B" font-size="9.8" font-weight="700" font-family="sans-serif">Dự án Hành động xanh - Lớp 9A</text>
+        </svg>`;
+    }
+
+    const MASCOTS = {
+      blue: [
+        {
+          id: 'owl_det',
+          name: 'Thám Tử Cú Xanh',
+          svg: () => `
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="36" r="19" fill="#0284C7"/>
+              <circle cx="24.5" cy="34" r="7.5" fill="#FFFFFF"/>
+              <circle cx="39.5" cy="34" r="7.5" fill="#FFFFFF"/>
+              <circle cx="24.5" cy="34" r="3.2" fill="#0F172A"/>
+              <circle cx="39.5" cy="34" r="3.2" fill="#0F172A"/>
+              <polygon points="29,39 35,39 32,44.5" fill="#F59E0B"/>
+              <path d="M16 22C20 14 44 14 48 22Z" fill="#38BDF8"/>
+              <circle cx="44" cy="43" r="6.5" stroke="#FACC15" stroke-width="2.6" fill="rgba(255,255,255,0.35)"/>
+              <line x1="49" y1="48" x2="55" y2="54" stroke="#CA8A04" stroke-width="3" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          id: 'fox_rep',
+          name: 'Phóng Viên Cáo',
+          svg: () => `
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M13 12L25 22L12 30Z" fill="#0369A1"/>
+              <path d="M51 12L39 22L52 30Z" fill="#0369A1"/>
+              <ellipse cx="32" cy="37" rx="19.5" ry="17.5" fill="#0EA5E9"/>
+              <ellipse cx="32" cy="43" rx="12" ry="8" fill="#FFFFFF"/>
+              <circle cx="24.5" cy="33.5" r="3.1" fill="#0F172A"/>
+              <circle cx="39.5" cy="33.5" r="3.1" fill="#0F172A"/>
+              <ellipse cx="32" cy="40" rx="3" ry="2.1" fill="#0F172A"/>
+              <rect x="20" y="16" width="24" height="7" rx="3.5" fill="#FACC15"/>
+            </svg>`
+        },
+        {
+          id: 'bot_ed',
+          name: 'Rô-bốt Biên Tập',
+          svg: () => `
+            <svg viewBox="0 0 64 64" fill="none">
+              <line x1="32" y1="9" x2="32" y2="18" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="32" cy="8" r="3.5" fill="#22C55E"/>
+              <rect x="14" y="18" width="36" height="32" rx="12" fill="#0EA5E9" stroke="#0369A1" stroke-width="2.5"/>
+              <rect x="19" y="24" width="26" height="17" rx="7" fill="#E0F2FE"/>
+              <circle cx="25.5" cy="32.5" r="3" fill="#0369A1"/>
+              <circle cx="38.5" cy="32.5" r="3" fill="#0369A1"/>
+              <path d="M27 44H37" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`
+        }
+      ],
+      red: [
+        {
+          id: 'cat_det',
+          name: 'Thám Tử Mèo Đỏ',
+          svg: () => `
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M14 12L26 22L13 29Z" fill="#BE123C"/>
+              <path d="M50 12L38 22L51 29Z" fill="#BE123C"/>
+              <ellipse cx="32" cy="37" rx="19.5" ry="17.5" fill="#F43F5E"/>
+              <ellipse cx="32" cy="43" rx="12" ry="7.5" fill="#FFF1F2"/>
+              <circle cx="24.5" cy="33.5" r="3.1" fill="#0F172A"/>
+              <circle cx="39.5" cy="33.5" r="3.1" fill="#0F172A"/>
+              <polygon points="29.5,39.5 34.5,39.5 32,42.5" fill="#BE123C"/>
+              <circle cx="44" cy="43" r="6.5" stroke="#FACC15" stroke-width="2.6" fill="rgba(255,255,255,0.35)"/>
+              <line x1="49" y1="48" x2="55" y2="54" stroke="#CA8A04" stroke-width="3" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          id: 'squirrel_dir',
+          name: 'Đạo Diễn Sóc Cam',
+          svg: () => `
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="17" cy="20" r="6.5" fill="#BE123C"/>
+              <circle cx="47" cy="20" r="6.5" fill="#BE123C"/>
+              <ellipse cx="32" cy="37" rx="19.5" ry="17.5" fill="#FB7185"/>
+              <ellipse cx="32" cy="43.5" rx="11.5" ry="7.5" fill="#FFFFFF"/>
+              <rect x="17" y="19" width="30" height="7" rx="3.5" fill="#FACC15"/>
+              <circle cx="24.5" cy="33.5" r="3.1" fill="#0F172A"/>
+              <circle cx="39.5" cy="33.5" r="3.1" fill="#0F172A"/>
+              <path d="M28 45Q32 48.5 36 45" stroke="#BE123C" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          id: 'panda_star',
+          name: 'Phóng Viên Gấu Sao',
+          svg: () => `
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="16" cy="19" r="7" fill="#9F1239"/>
+              <circle cx="48" cy="19" r="7" fill="#9F1239"/>
+              <ellipse cx="32" cy="37" rx="20" ry="17.5" fill="#E11D48"/>
+              <circle cx="23.5" cy="34" r="5.5" fill="#FFFFFF"/>
+              <circle cx="40.5" cy="34" r="5.5" fill="#FFFFFF"/>
+              <circle cx="23.5" cy="34" r="2.8" fill="#0F172A"/>
+              <circle cx="40.5" cy="34" r="2.8" fill="#0F172A"/>
+              <ellipse cx="32" cy="44" rx="9.5" ry="6.5" fill="#FFE4E6"/>
+              <ellipse cx="32" cy="41.5" rx="3" ry="2" fill="#0F172A"/>
+            </svg>`
+        }
+      ]
+    };
+
+    /* =========================================================================
+       2. NGỮ LIỆU CHẶNG 1: THÁM TỬ MÀN HÌNH (6 VÙNG BÀI ĐĂNG: 4 LỖI + 2 VÙNG CHUẨN)
+          Khớp 100% Hình 5 & Hoạt động 2.3 trong KHBD 904.docx
+       ========================================================================= */
+    const DETECTIVE_ZONES = [
+      {
+        id: 'header_safe',
+        isBug: false,
+        icon: '🏫',
+        draftHtml: '<strong>Trang: Dự án Hành động xanh - Lớp 9A</strong> • Hạng mục: Giáo dục & Môi trường (GV phụ trách đã duyệt tạo Trang).',
+        safeReason: 'Phần Tên Trang và Hạng mục đã ngắn gọn, đúng chủ đề dự án và có GV hướng dẫn!'
+      },
+      {
+        id: 'bug_title',
+        isBug: true,
+        icon: '📝',
+        bugLabel: 'Lỗi 1 • Mở bài & Tiêu đề kém thu hút',
+        draftHtml: '<strong>Tiêu đề: Thông báo.</strong> Hôm nay nhóm mình có làm dự án môi trường. Mọi người xem nhé.',
+        fixedHtml: '<strong>🌟 Đổi 5 vỏ chai nhựa sạch sáng thứ Bảy này, bạn nhận ngay quà xanh gì?</strong> Cùng khám phá ngày hội sống xanh của lớp 9A!',
+        prompt: 'Tiêu đề “Thông báo” quá đơn điệu nên ít bạn dừng lại đọc. Em chọn cách sửa nào đúng Bước 1 viết bài thu hút?',
+        choices: [
+          {
+            ok: true,
+            text: 'Dùng con số và câu hỏi gợi tò mò: “Đổi 5 vỏ chai nhựa sạch sáng thứ Bảy này, bạn nhận ngay quà xanh gì?”'
+          },
+          {
+            ok: false,
+            text: 'Giữ nguyên chữ “THÔNG BÁO” in hoa và chép thêm 2 trang văn bản thật dài.'
+          }
+        ]
+      },
+      {
+        id: 'bug_info',
+        isBug: true,
+        icon: '📍',
+        bugLabel: 'Lỗi 2 • Thiếu thời gian & địa điểm cụ thể',
+        draftHtml: '<strong>Hoạt động:</strong> Nhóm tổ chức đổi vỏ chai nhựa sạch lấy chậu sen đá cho học sinh toàn trường.',
+        fixedHtml: '<strong>📍 Thông tin chi tiết:</strong> 7h30 – 10h30 sáng Thứ Bảy tại Sân trường THCS; cứ 5 vỏ chai nhựa sạch đổi 1 chậu sen đá mini.',
+        prompt: 'Đoạn giới thiệu hoạt động trên đang thiếu thông tin gì khiến người xem muốn tham gia nhưng không biết đi đâu, lúc nào?',
+        choices: [
+          {
+            ok: false,
+            text: 'Thiếu danh sách điểm kiểm tra học kì của từng thành viên trong nhóm.'
+          },
+          {
+            ok: true,
+            text: 'Bổ sung rõ khung giờ (7h30 – 10h30 Thứ Bảy), địa điểm (Sân trường) và thể lệ đổi quà.'
+          }
+        ]
+      },
+      {
+        id: 'poster_safe',
+        isBug: false,
+        isPoster: true,
+        icon: '🎨',
+        draftHtml: getSchoolEcoPosterSvg(),
+        safeReason: 'Tranh minh họa tự thiết kế của nhóm đã tươi sáng và đúng chủ đề đổi chai nhựa lấy sen đá!'
+      },
+      {
+        id: 'bug_privacy',
+        isBug: true,
+        icon: '🔐',
+        bugLabel: 'Lỗi 3 • Vi phạm an toàn thông tin cá nhân!',
+        draftHtml: '<strong>Liên hệ:</strong> “Ai cần hỏi cứ gọi số riêng của Lan 0912.xxx.xxx hoặc qua nhà Lan ở số 15 phố X nhé!”',
+        fixedHtml: '<strong>💬 Liên hệ an toàn:</strong> Nhắn tin trực tiếp vào hộp thư Trang dự án hoặc gặp Ban truyền thông lớp 9A tại phòng Đoàn – Đội.',
+        prompt: 'Chi tiết trên vi phạm nguyên tắc an toàn truyền thông nào trong Bài 4? Cần sửa lại ra sao?',
+        choices: [
+          {
+            ok: true,
+            text: 'Gỡ ngay SĐT và địa chỉ nhà riêng của Lan; đổi thành nhắn tin qua Trang dự án hoặc liên hệ tại phòng Đoàn – Đội.'
+          },
+          {
+            ok: false,
+            text: 'Đăng thêm ảnh thẻ học sinh và lịch đi học hằng ngày của Lan cho mọi người dễ tìm.'
+          }
+        ]
+      },
+      {
+        id: 'bug_source_cta',
+        isBug: true,
+        icon: '📣',
+        bugLabel: 'Lỗi 4 • Thiếu nguồn tư liệu & lời kêu gọi chia sẻ',
+        draftHtml: '<em>[Đính kèm thêm 1 ảnh chụp sưu tầm trên mạng, để trống nguồn]</em> — Hết bài.',
+        fixedHtml: '<strong>📸 Nguồn ảnh tham khảo:</strong> CLB Môi trường Trường • <strong>👉 Hãy bình luận rủ bạn cùng lớp tham gia và Chia sẻ bài viết để lan tỏa lối sống xanh nhé!</strong>',
+        prompt: 'Phần cuối bài vừa dùng ảnh bên ngoài không ghi nguồn, vừa kết thúc cụt lủn (“Hết bài”). Em sửa thế nào cho đủ Bước 4 & Bước 5?',
+        choices: [
+          {
+            ok: false,
+            text: 'Xóa chữ “Hết bài” là đủ, ảnh lấy trên mạng công khai thì không cần ghi nguồn.'
+          },
+          {
+            ok: true,
+            text: 'Ghi rõ nguồn bức ảnh sử dụng và thêm lời kêu gọi bạn bè tham gia, chia sẻ bài viết.'
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. NGỮ LIỆU CHẶNG 2: CHIẾN DỊCH TRUYỀN THÔNG 360° (6 THỬ THÁCH TOÀN BÀI 4)
+       ========================================================================= */
+    const CAMPAIGN_QUESTIONS = [
+      {
+        badge: 'Thử thách 1/6 • Phân loại phương tiện (HĐ 2.1)',
+        widget: '📌 <strong>3 kênh của trường:</strong> (1) Áp phích bảng tin • (2) Loa phát thanh giờ ra chơi • (3) Trang mạng xã hội dự án.',
+        q: 'Cách ghép nào đúng với ba nhóm phương tiện truyền thông trong Bài 4?',
+        opts: [
+          'Áp phích: In ấn — Loa phát thanh: Phát sóng — Mạng xã hội: Trực tuyến.',
+          'Áp phích: Phát sóng — Loa phát thanh: In ấn — Mạng xã hội: Trực tuyến.',
+          'Cả ba đều thuộc phương tiện truyền thông in ấn.'
+        ],
+        ans: 0
+      },
+      {
+        badge: 'Thử thách 2/6 • Chọn kênh theo 4 yếu tố (Câu 1 SGK)',
+        widget: '🎬 <strong>Bối cảnh:</strong> Nhóm muốn chia sẻ <em>video</em> dạy làm đồ tái chế tới nhiều học sinh và nhận, trả lời góp ý ngay lập tức.',
+        q: 'Nhóm nên ưu tiên chọn phương tiện truyền thông nào?',
+        opts: [
+          'Tờ rơi in giấy đen trắng dán ở một góc lớp.',
+          'Phương tiện trực tuyến (như Trang Facebook dự án) vì đăng được video rộng rãi và bình luận tương tác ngay.',
+          'Đọc qua loa phát thanh (chỉ có âm thanh, không xem được thao tác làm đồ tái chế).'
+        ],
+        ans: 1
+      },
+      {
+        badge: 'Thử thách 3/6 • Trang (Page) vs Tài khoản cá nhân (HĐ 2.2)',
+        widget: '👥 <strong>Tình huống:</strong> Lớp 9A phân vân giữa lập một <em>Trang (Page)</em> chung hay đăng nhờ lên Facebook cá nhân của một bạn.',
+        q: 'Vì sao lớp nên tạo Trang (Page) riêng để truyền thông dự án học tập?',
+        opts: [
+          'Trang đại diện chung cho dự án, cho phép nhiều thành viên cùng quản lí và không ảnh hưởng đời tư cá nhân.',
+          'Vì tài khoản cá nhân không đăng được chữ và hình ảnh.',
+          'Vì lập Trang thì không cần xin ý kiến giáo viên hướng dẫn.'
+        ],
+        ans: 0
+      },
+      {
+        badge: 'Thử thách 4/6 • Trình tự tạo Trang Facebook (HĐ 2.2 Bước 4)',
+        widget: '🧩 <strong>5 thao tác:</strong> (a) Thêm ảnh đại diện, ảnh bìa • (b) Đăng nhập • (c) Quản lí Trang • (d) Chọn mục Trang • (e) Nhập tên, hạng mục, mô tả.',
+        q: 'Trình tự thao tác đúng để khởi tạo và vận hành Trang dự án là:',
+        opts: [
+          'b → a → c → d → e',
+          'b → d → e → a → c',
+          'd → b → c → e → a'
+        ],
+        ans: 1
+      },
+      {
+        badge: 'Thử thách 5/6 • Đọc 4 chỉ số đánh giá hiệu quả (HĐ 2.4)',
+        widget: `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div style="background:#FFFFFF;padding:5px 8px;border-radius:8px;border:1px solid #CBD5E1"><strong>Bài đăng A:</strong> 150 xem • 4 thích • 0 bình luận • 0 chia sẻ</div>
+            <div style="background:#ECFDF5;padding:5px 8px;border-radius:8px;border:1px solid #86EFAC"><strong>Bài đăng B:</strong> 160 xem • 38 thích • 14 bình luận • 10 chia sẻ</div>
+          </div>`,
+        q: 'Vì sao Bài B hiệu quả truyền thông vượt trội và 10 lượt Chia sẻ có ý nghĩa gì?',
+        opts: [
+          'Bài B tạo tương tác sâu; lượt chia sẻ giúp thông điệp tiếp cận thêm bạn bè của người xem và tăng độ tin cậy.',
+          'Hai bài hiệu quả ngang nhau vì lượt xem (150 và 160) gần bằng nhau.',
+          'Lượt bình luận và chia sẻ không dùng để đánh giá hiệu quả bài đăng.'
+        ],
+        ans: 0
+      },
+      {
+        badge: 'Thử thách 6/6 • Bổ sung phần thiếu cho bài tổng kết (Câu 2 SGK)',
+        widget: '📊 <strong>Bản thảo tổng kết:</strong> Nêu kết quả thu 300 chai nhựa, làm 15 sản phẩm tái chế, 200 HS tham gia — nhưng mở đầu vào thẳng câu trần thuật và kết thúc chưa có lời mời.',
+        q: 'Để bài tổng kết đủ 5 bước thu hút và tăng bình luận, nhóm nên bổ sung gì?',
+        opts: [
+          'Bổ sung Bước 1 (Tiêu đề ấn tượng có con số) và Bước 4 – 5 (Câu hỏi tương tác, kêu gọi hành động & chia sẻ).',
+          'Xóa bớt các con số 300 chai nhựa và 15 sản phẩm tái chế đi.',
+          'Thêm số điện thoại cá nhân của cả lớp vào cuối bài.'
+        ],
+        ans: 0
+      }
+    ];
+
+    /* =========================================================================
+       4. BỘ TỔNG HỢP ÂM THANH WEB AUDIO
+       ========================================================================= */
+    class SoundFX {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+      unlock() {
+        if (!this.enabled) return;
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      tone(f, dur = 0.13, type = 'triangle', delay = 0, vol = 0.15) {
+        if (!this.enabled) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime + delay;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g);
+        g.connect(this.ctx.destination);
+        o.start(t);
+        o.stop(t + dur);
+      }
+      ding(step = 0) {
+        const notes = [523.25, 587.33, 659.25, 783.99, 880, 987.77];
+        const f = notes[Math.min(step, notes.length - 1)];
+        this.tone(f, 0.11, 'triangle', 0, 0.16);
+        this.tone(f * 1.25, 0.16, 'sine', 0.06, 0.16);
+      }
+      popInspect() {
+        this.tone(660, 0.08, 'sine', 0, 0.12);
+      }
+      lock() {
+        this.tone(230, 0.13, 'sawtooth', 0, 0.11);
+        this.tone(175, 0.2, 'sawtooth', 0.1, 0.11);
+      }
+      fanfare() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => this.tone(n, 0.23, 'triangle', i * 0.11, 0.18));
+      }
+    }
+
+    const sfx = new SoundFX();
+
+    /* =========================================================================
+       5. TRẠNG THÁI TRÒ CHƠI 1v1 ĐA CHẠM ĐỘC LẬP HAI NỬA IPAD
+       ========================================================================= */
+    const PENALTY_MS = 2000;
+    const REACH_LEVELS_4 = [4, 48, 125, 210, 295];
+    const REACH_LEVELS_6 = [4, 38, 85, 140, 205, 265, 340];
+
+    const state = {
+      mode: 'detective', // 'detective' (Chặng 1: 4 lỗi bài đăng) | 'campaign' (Chặng 2: 6 câu toàn bài)
+      phase: 'lobby', // 'lobby' | 'playing' | 'finished'
+      startTime: 0,
+      wins: { blue: 0, red: 0 },
+      mascotIdx: { blue: 0, red: 0 },
+      players: {
+        blue: createTeamState(),
+        red: createTeamState()
+      }
+    };
+
+    function createTeamState() {
+      return {
+        fixedIds: new Set(),
+        zoneOrder: [],
+        campOrder: [],
+        campStep: 0,
+        misses: 0,
+        lockedUntil: 0,
+        finishSec: null
+      };
+    }
+
+    function shuffleCopy(arr, avoidSig = '') {
+      let copy = [...arr];
+      for (let t = 0; t < 12; t++) {
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        const sig = copy.map((x, idx) => x.id || idx).join('|');
+        if (sig !== avoidSig) break;
+      }
+      return copy;
+    }
+
+    /* =========================================================================
+       6. KHỞI TẠO SẢNH CHỜ & ĐỒNG BỘ HUD
+       ========================================================================= */
+    function initLobbyUI() {
+      document.getElementById('lobbyHeroSvg').innerHTML = getSchoolEcoPosterSvg();
+
+      ['blue', 'red'].forEach(team => {
+        const wrap = document.getElementById(team === 'blue' ? 'pickerBlue' : 'pickerRed');
+        wrap.innerHTML = '';
+        MASCOTS[team].forEach((m, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mascot-btn' + (state.mascotIdx[team] === idx ? ' selected' : '');
+          btn.innerHTML = `${m.svg()}<span>${m.name}</span>`;
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            sfx.unlock();
+            state.mascotIdx[team] = idx;
+            initLobbyUI();
+            syncTopMascots();
+          });
+          wrap.appendChild(btn);
+        });
+      });
+    }
+
+    function syncTopMascots() {
+      ['blue', 'red'].forEach(team => {
+        const cap = team === 'blue' ? 'Blue' : 'Red';
+        const m = MASCOTS[team][state.mascotIdx[team]];
+        document.getElementById('hudAv' + cap).innerHTML = m.svg();
+        document.getElementById('hudName' + cap).textContent = m.name;
+      });
+    }
+
+    function startDuel() {
+      sfx.unlock();
+      stopConfetti();
+
+      // Giữ phần Header (0) & Poster (3) tự nhiên nhưng đảo vị trí các vùng văn bản độc lập giữa 2 phe để chống nhìn lén!
+      const textZones = DETECTIVE_ZONES.filter(z => !z.isPoster && z.id !== 'header_safe');
+      const blueShuffledText = shuffleCopy(textZones, '');
+      const redShuffledText = shuffleCopy(textZones, blueShuffledText.map(z => z.id).join('|'));
+
+      const assemblePostLayout = (tArr) => [
+        DETECTIVE_ZONES[0], // Header Trang
+        tArr[0],
+        tArr[1],
+        DETECTIVE_ZONES[3], // Tranh sân trường THCS
+        tArr[2],
+        tArr[3]
+      ];
+
+      state.players.blue = createTeamState();
+      state.players.blue.zoneOrder = assemblePostLayout(blueShuffledText);
+      state.players.blue.campOrder = shuffleCopy(CAMPAIGN_QUESTIONS, '');
+
+      state.players.red = createTeamState();
+      state.players.red.zoneOrder = assemblePostLayout(redShuffledText);
+      state.players.red.campOrder = shuffleCopy(
+        CAMPAIGN_QUESTIONS,
+        state.players.blue.campOrder.map(q => q.badge).join('|')
+      );
+
+      document.getElementById('topModeLabel').textContent =
+        state.mode === 'detective' ? 'Chặng 1 • Soi 4 lỗi bài đăng' : 'Chặng 2 • Chiến dịch 360° (6 câu)';
+      document.getElementById('lobbyModal').classList.add('hidden');
+      document.getElementById('resultModal').classList.add('hidden');
+
+      ['blue', 'red'].forEach(team => {
+        closeFixDrawer(team);
+        hideFreeze(team);
+        updateTeamMeter(team);
+        renderTeamBoard(team);
+      });
+
+      syncTopMascots();
+      state.phase = 'playing';
+      state.startTime = performance.now();
+    }
+
+    function getGoalTotal() {
+      return state.mode === 'detective' ? 4 : 6;
+    }
+
+    function getTeamProgressCount(team) {
+      const p = state.players[team];
+      return state.mode === 'detective' ? p.fixedIds.size : p.campStep;
+    }
+
+    function getTeamReach(team) {
+      const done = getTeamProgressCount(team);
+      return state.mode === 'detective' ? REACH_LEVELS_4[done] : REACH_LEVELS_6[done];
+    }
+
+    function updateTeamMeter(team) {
+      const cap = team === 'blue' ? 'Blue' : 'Red';
+      const done = getTeamProgressCount(team);
+      const total = getGoalTotal();
+      const reach = getTeamReach(team);
+
+      document.getElementById('reach' + cap).textContent = `👍 ${reach} tương tác (${done}/${total})`;
+      document.getElementById('bar' + cap).style.width = `${(done / total) * 100}%`;
+    }
+
+    /* =========================================================================
+       7. KẾT XUẤT BẢNG CHƠI CHO TỪNG PHE (CHẶNG 1 & CHẶNG 2)
+       ========================================================================= */
+    function renderTeamBoard(team) {
+      if (state.mode === 'detective') {
+        renderDetectivePost(team);
+      } else {
+        renderCampaignStep(team);
+      }
+    }
+
+    function renderDetectivePost(team) {
+      const cap = team === 'blue' ? 'Blue' : 'Red';
+      const p = state.players[team];
+      const mount = document.getElementById('mount' + cap);
+      const fixedCount = p.fixedIds.size;
+      const reach = getTeamReach(team);
+
+      mount.innerHTML = `
+        <div class="fb-post-shell">
+          <div class="fb-guide-strip">
+            <span>🔎 Chạm kính lúp vào <strong>4 mục có lỗi</strong> để biên tập lại!</span>
+            <span class="bug-counter-chip ${fixedCount === 4 ? 'all-fixed' : ''}">Đã sửa: ${fixedCount} / 4 lỗi</span>
+          </div>
+          <div class="fb-zones-container" id="zonesWrap_${team}"></div>
+          <div class="fb-reactions-footer">
+            <span>👍❤️ ${reach} lượt cảm xúc</span>
+            <span>💬 ${fixedCount * 5} bình luận • 🔁 ${fixedCount * 4} chia sẻ</span>
+          </div>
+        </div>
+      `;
+
+      const wrap = document.getElementById(`zonesWrap_${team}`);
+      p.zoneOrder.forEach(zone => {
+        const isFixed = p.fixedIds.has(zone.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fb-zone' + (zone.isPoster ? ' fb-illust-zone' : '') + (isFixed ? ' is-fixed' : '');
+        btn.dataset.zoneId = zone.id;
+
+        if (zone.isPoster) {
+          btn.innerHTML = `<div style="width:100%">${zone.draftHtml}</div>`;
+        } else {
+          const contentHtml = isFixed ? zone.fixedHtml : zone.draftHtml;
+          const pillText = isFixed ? 'Đã sửa chuẩn ✓' : '🔎 Soi mục này';
+          btn.innerHTML = `
+            <span class="zone-tag-icon">${isFixed ? '✓' : zone.icon}</span>
+            <span class="zone-body">${contentHtml}</span>
+            <span class="zone-action-pill">${pillText}</span>
+          `;
+        }
+
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          handleDetectiveZoneTap(team, zone, btn, e.clientX, e.clientY);
+        });
+
+        wrap.appendChild(btn);
+      });
+    }
+
+    function handleDetectiveZoneTap(team, zone, btnEl, cx, cy) {
+      if (state.phase !== 'playing') return;
+      const p = state.players[team];
+      if (performance.now() < p.lockedUntil) return;
+
+      // Bỏ qua nếu vùng lỗi này đã sửa xong rồi
+      if (p.fixedIds.has(zone.id)) return;
+
+      const rect = btnEl.getBoundingClientRect();
+      const px = cx || (rect.left + rect.width / 2);
+      const py = cy || (rect.top + rect.height / 2);
+
+      if (!zone.isBug) {
+        // Chạm nhầm vùng đã đúng chuẩn -> Khóa kính lúp 2.0 giây!
+        btnEl.classList.add('shake-safe');
+        setTimeout(() => btnEl.classList.remove('shake-safe'), 380);
+        triggerTeamFreeze(team, 'Mục này đã đạt chuẩn!', zone.safeReason, px, py);
+        return;
+      }
+
+      // Phát hiện đúng mục có lỗi -> Mở ngăn kéo chọn phương án sửa ngay bên phần sân của phe đó
+      sfx.popInspect();
+      openFixDrawer(team, zone);
+    }
+
+    function openFixDrawer(team, zone) {
+      const cap = team === 'blue' ? 'Blue' : 'Red';
+      const drawer = document.getElementById('drawer' + cap);
+
+      // Đảo ngẫu nhiên vị trí A / B khi mở
+      const opts = Math.random() < 0.5 ? [...zone.choices] : [zone.choices[1], zone.choices[0]];
+
+      drawer.innerHTML = `
+        <div class="fix-drawer-card">
+          <span class="fix-header-badge">🔎 Phát hiện: ${zone.bugLabel}</span>
+          <div class="fix-quote-bad">${zone.draftHtml}</div>
+          <div class="fix-prompt">${zone.prompt}</div>
+          <div style="display:flex;flex-direction:column;gap:8px" id="fixChoices_${team}"></div>
+        </div>
+      `;
+
+      const list = drawer.querySelector(`#fixChoices_${team}`);
+      ['A', 'B'].forEach((letter, idx) => {
+        const choice = opts[idx];
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'fix-choice-btn';
+        b.dataset.isOk = choice.ok ? '1' : '0';
+        b.innerHTML = `<span class="fix-opt-tag">${letter}</span><span>${choice.text}</span>`;
+        b.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const r = b.getBoundingClientRect();
+          const px = e.clientX || (r.left + r.width / 2);
+          const py = e.clientY || (r.top + r.height / 2);
+
+          if (choice.ok) {
+            closeFixDrawer(team);
+            pFixSuccess(team, zone, px, py);
+          } else {
+            closeFixDrawer(team);
+            triggerTeamFreeze(team, 'Cách sửa chưa phù hợp!', 'Hãy chọn phương án thu hút và đảm bảo an toàn thông tin cá nhân.', px, py);
+          }
+        });
+        list.appendChild(b);
+      });
+
+      drawer.classList.remove('hidden');
+    }
+
+    function closeFixDrawer(team) {
+      const cap = team === 'blue' ? 'Blue' : 'Red';
+      document.getElementById('drawer' + cap).classList.add('hidden');
+    }
+
+    function pFixSuccess(team, zone, px, py) {
+      const p = state.players[team];
+      p.fixedIds.add(zone.id);
+      sfx.ding(p.fixedIds.size - 1);
+      spawnPop(px, py, `✨ Đã nâng cấp! (+Tương tác)`, 'good');
+
+      updateTeamMeter(team);
+      renderDetectivePost(team);
+
+      if (p.fixedIds.size === 4) {
+        p.finishSec = (performance.now() - state.startTime) / 1000;
+        completeDuel(team);
+      }
+    }
+
+    /* ----------------- CHẶNG 2: CHIẾN DỊCH TRUYỀN THÔNG 360° ----------------- */
+    function renderCampaignStep(team) {
+      const cap = team === 'blue' ? 'Blue' : 'Red';
+      const p = state.players[team];
+      const mount = document.getElementById('mount' + cap);
+
+      if (p.campStep >= p.campOrder.length) return;
+      const item = p.campOrder[p.campStep];
+
+      mount.innerHTML = `
+        <div class="campaign-card-shell">
+          <span class="camp-q-badge">Câu ${p.campStep + 1} / 6 • ${item.badge.split('•')[1] || item.badge}</span>
+          <div class="camp-visual-widget">${item.widget}</div>
+          <div class="camp-q-title">${item.q}</div>
+          <div class="camp-opts-stack" id="campOpts_${team}"></div>
+        </div>
+      `;
+
+      const stack = document.getElementById(`campOpts_${team}`);
+      const letters = ['A', 'B', 'C'];
+      item.opts.forEach((optTxt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'fix-choice-btn';
+        b.dataset.optIdx = idx;
+        b.innerHTML = `<span class="fix-opt-tag">${letters[idx]}</span><span>${optTxt}</span>`;
+        b.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          if (state.phase !== 'playing') return;
+          if (performance.now() < p.lockedUntil) return;
+
+          const r = b.getBoundingClientRect();
+          const px = e.clientX || (r.left + r.width / 2);
+          const py = e.clientY || (r.top + r.height / 2);
+
+          if (idx === item.ans) {
+            p.campStep++;
+            sfx.ding(p.campStep - 1);
+            spawnPop(px, py, `⚡ Chính xác! (${p.campStep}/6)`, 'good');
+            updateTeamMeter(team);
+            if (p.campStep >= 6) {
+              p.finishSec = (performance.now() - state.startTime) / 1000;
+              completeDuel(team);
+            } else {
+              renderCampaignStep(team);
+            }
+          } else {
+            triggerTeamFreeze(team, 'Chưa chính xác!', 'Đọc kĩ bốn yếu tố bối cảnh và quy trình tạo Trang nhé.', px, py);
+          }
+        });
+        stack.appendChild(b);
+      });
+    }
+
+    /* =========================================================================
+       8. KHÓA KÍNH LÚP 2.0 GIÂY ĐỘC LẬP & VÒNG LẶP ĐỒNG HỒ
+       ========================================================================= */
+    function triggerTeamFreeze(team, title, msg, px, py) {
+      const p = state.players[team];
+      const cap = team === 'blue' ? 'Blue' : 'Red';
+      p.misses++;
+      sfx.lock();
+      p.lockedUntil = performance.now() + PENALTY_MS;
+      spawnPop(px, py, '🔒 Khóa 2 giây!', 'bad');
+
+      document.getElementById('freezeTitle' + cap).textContent = `🔒 ${title}`;
+      document.getElementById('freezeMsg' + cap).textContent = msg;
+      document.getElementById('freezeSec' + cap).textContent = '2.0s';
+      document.getElementById('freeze' + cap).classList.remove('hidden');
+    }
+
+    function hideFreeze(team) {
+      const cap = team === 'blue' ? 'Blue' : 'Red';
+      document.getElementById('freeze' + cap).classList.add('hidden');
+    }
+
+    function spawnPop(x, y, text, kind) {
+      const el = document.createElement('div');
+      el.className = `pop-badge ${kind}`;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 820);
+    }
+
+    function tickLoop() {
+      const now = performance.now();
+      if (state.phase === 'playing') {
+        const sec = (now - state.startTime) / 1000;
+        document.getElementById('raceClock').textContent = sec.toFixed(1).padStart(4, '0') + 's';
+
+        ['blue', 'red'].forEach(team => {
+          const p = state.players[team];
+          const cap = team === 'blue' ? 'Blue' : 'Red';
+          if (p.lockedUntil > now) {
+            const rem = ((p.lockedUntil - now) / 1000).toFixed(1);
+            document.getElementById('freezeSec' + cap).textContent = `${rem}s`;
+          } else if (p.lockedUntil !== 0) {
+            p.lockedUntil = 0;
+            hideFreeze(team);
+          }
+        });
+      }
+      requestAnimationFrame(tickLoop);
+    }
+
+    /* =========================================================================
+       9. KẾT THÚC VÁN ĐẤU & PHÁO GIẤY CHIẾN THẮNG
+       ========================================================================= */
+    function completeDuel(winnerTeam) {
+      state.phase = 'finished';
+      state.wins[winnerTeam]++;
+      document.getElementById('winsBlue').textContent = state.wins.blue;
+      document.getElementById('winsRed').textContent = state.wins.red;
+
+      closeFixDrawer('blue');
+      closeFixDrawer('red');
+      hideFreeze('blue');
+      hideFreeze('red');
+
+      sfx.fanfare();
+      launchConfetti(winnerTeam);
+
+      const hero = document.getElementById('winHeroCard');
+      hero.className = 'win-hero-card' + (winnerTeam === 'red' ? ' win-red' : '');
+      const m = MASCOTS[winnerTeam][state.mascotIdx[winnerTeam]];
+      document.getElementById('winMascotSvg').innerHTML = m.svg();
+      document.getElementById('winTitle').textContent =
+        winnerTeam === 'blue' ? '🏆 PHE XANH CHIẾN THẮNG!' : '🏆 PHE ĐỎ CHIẾN THẮNG!';
+
+      const winSec = state.players[winnerTeam].finishSec;
+      document.getElementById('winSubtitle').textContent =
+        `${m.name} hoàn thành biên tập truyền thông trong ${winSec ? winSec.toFixed(1) : '12.0'} giây!`;
+
+      const total = getGoalTotal();
+      ['blue', 'red'].forEach(team => {
+        const cap = team === 'blue' ? 'Blue' : 'Red';
+        const p = state.players[team];
+        document.getElementById('resProg' + cap).textContent = `${getTeamProgressCount(team)} / ${total}`;
+        document.getElementById('resReach' + cap).textContent = `${getTeamReach(team)} lượt tương tác`;
+        document.getElementById('resMiss' + cap).textContent = `${p.misses} lần`;
+      });
+
+      document.getElementById('tabBtnWin').style.display = '';
+      switchModalTab('win');
+      setTimeout(() => {
+        if (state.phase === 'finished') {
+          document.getElementById('resultModal').classList.remove('hidden');
+        }
+      }, 550);
+    }
+
+    function switchModalTab(tab) {
+      const isWin = tab === 'win';
+      document.getElementById('tabBtnWin').classList.toggle('active', isWin);
+      document.getElementById('tabBtnGuide').classList.toggle('active', !isWin);
+      document.getElementById('panelWin').style.display = isWin ? 'flex' : 'none';
+      document.getElementById('panelGuide').style.display = isWin ? 'none' : 'flex';
+    }
+
+    let confettiId = null;
+    function launchConfetti(team) {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = team === 'blue'
+        ? ['#0284C7', '#38BDF8', '#22C55E', '#FACC15']
+        : ['#E11D48', '#FB7185', '#F59E0B', '#22C55E'];
+
+      const pcs = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 150,
+        w: 7 + Math.random() * 6,
+        h: 10 + Math.random() * 7,
+        vx: -2 + Math.random() * 4,
+        vy: 3 + Math.random() * 4,
+        r: Math.random() * Math.PI,
+        vr: -0.1 + Math.random() * 0.2,
+        c: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pcs.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.r += p.vr;
+          if (p.y < canvas.height + 25) alive = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (alive) confettiId = requestAnimationFrame(draw);
+      }
+      stopConfetti();
+      confettiId = requestAnimationFrame(draw);
+    }
+
+    function stopConfetti() {
+      if (confettiId) cancelAnimationFrame(confettiId);
+      const c = document.getElementById('confettiCanvas');
+      c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    }
+
+    /* =========================================================================
+       10. SỰ KIỆN NÚT BẤM & TỰ ĐỘNG KIỂM THỬ (#detective | #fix | #campaign | #win | #selftest)
+       ========================================================================= */
+    function bindControls() {
+      document.querySelectorAll('#modeCards .mode-select-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.mode = card.dataset.mode;
+          document.querySelectorAll('#modeCards .mode-select-card').forEach(c => c.classList.toggle('selected', c === card));
+        });
+      });
+
+      document.getElementById('btnStartDuel').addEventListener('click', startDuel);
+      document.getElementById('btnRematch').addEventListener('click', startDuel);
+
+      document.getElementById('btnOpenLobby').addEventListener('click', () => {
+        stopConfetti();
+        state.phase = 'lobby';
+        document.getElementById('resultModal').classList.add('hidden');
+        document.getElementById('lobbyModal').classList.remove('hidden');
+      });
+
+      document.getElementById('btnOpenKnowledge').addEventListener('click', () => {
+        document.getElementById('tabBtnWin').style.display = state.phase === 'finished' ? '' : 'none';
+        switchModalTab('guide');
+        document.getElementById('resultModal').classList.remove('hidden');
+      });
+
+      document.getElementById('tabBtnWin').addEventListener('click', () => switchModalTab('win'));
+      document.getElementById('tabBtnGuide').addEventListener('click', () => switchModalTab('guide'));
+      document.getElementById('btnSeeGuide').addEventListener('click', () => switchModalTab('guide'));
+      document.getElementById('btnCloseModal').addEventListener('click', () => {
+        document.getElementById('resultModal').classList.add('hidden');
+      });
+      document.getElementById('btnSwitchStageFromGuide').addEventListener('click', () => {
+        document.getElementById('resultModal').classList.add('hidden');
+        document.getElementById('lobbyModal').classList.remove('hidden');
+      });
+
+      document.getElementById('btnSound').addEventListener('click', () => {
+        sfx.enabled = !sfx.enabled;
+        document.getElementById('soundIcon').textContent = sfx.enabled ? '🔊' : '🔇';
+      });
+
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        const d = document.documentElement;
+        if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => {});
+        else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      });
+    }
+
+    initLobbyUI();
+    syncTopMascots();
+    bindControls();
+    requestAnimationFrame(tickLoop);
+
+    (function runHashPreview() {
+      const hash = (window.location.hash || '').replace(/^#/, '');
+      if (!hash) return;
+
+      if (hash === 'selftest') {
+        const logs = [];
+        const ok = (c, m) => logs.push((c ? 'PASS: ' : 'FAIL: ') + m);
+
+        state.mode = 'detective';
+        startDuel();
+        const bOrder = state.players.blue.zoneOrder.map(z => z.id).join(',');
+        const rOrder = state.players.red.zoneOrder.map(z => z.id).join(',');
+        ok(bOrder !== rOrder, 'Blue and Red post layouts shuffled independently');
+
+        // Tap safe header on Red -> must lock Red ~2000ms without locking Blue
+        const redSafeBtn = document.querySelector('#zonesWrap_red [data-zone-id="header_safe"]');
+        redSafeBtn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        const rem = state.players.red.lockedUntil - performance.now();
+        ok(rem > 1850 && rem <= 2050, 'Red locked ~2000ms on tapping safe zone (' + Math.round(rem) + 'ms)');
+        ok(state.players.blue.lockedUntil === 0, 'Blue unaffected by Red lock');
+
+        // Blue finds and fixes all 4 bugs
+        ['bug_title', 'bug_info', 'bug_privacy', 'bug_source_cta'].forEach((bugId, idx) => {
+          const zBtn = document.querySelector(`#zonesWrap_blue [data-zone-id="${bugId}"]`);
+          zBtn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+          const okChoice = document.querySelector('#drawerBlue [data-is-ok="1"]');
+          okChoice.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+          ok(state.players.blue.fixedIds.size === idx + 1, 'Blue fixed ' + bugId + ' (' + (idx + 1) + '/4)');
+        });
+        ok(state.phase === 'finished' && state.wins.blue === 1, 'Blue wins upon fixing 4/4 post flaws');
+
+        const overY = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        ok(overY <= 2, 'Zero vertical page overflow on iPad (' + overY + 'px)');
+
+        const pre = document.createElement('pre');
+        pre.id = 'selftest-report';
+        pre.textContent = logs.join('\n');
+        document.body.appendChild(pre);
+        return;
+      }
+
+      if (hash === 'detective') {
+        state.mode = 'detective';
+        startDuel();
+        state.players.blue.fixedIds.add('bug_title');
+        state.players.blue.fixedIds.add('bug_privacy');
+        updateTeamMeter('blue');
+        renderDetectivePost('blue');
+      } else if (hash === 'fix') {
+        state.mode = 'detective';
+        startDuel();
+        state.players.blue.fixedIds.add('bug_title');
+        updateTeamMeter('blue');
+        renderDetectivePost('blue');
+        openFixDrawer('blue', DETECTIVE_ZONES[4]); // Mở thẻ sửa lỗi lộ SĐT của Lan bên Xanh
+        triggerTeamFreeze('red', 'Mục này đã đạt chuẩn!', 'Tranh minh họa đã đúng chủ đề đổi chai nhựa lấy sen đá!', 850, 380);
+      } else if (hash === 'campaign') {
+        state.mode = 'campaign';
+        startDuel();
+        state.players.blue.campStep = 4; // Câu so sánh 4 chỉ số Bài A vs Bài B
+        state.players.red.campStep = 2;
+        updateTeamMeter('blue');
+        updateTeamMeter('red');
+        renderCampaignStep('blue');
+        renderCampaignStep('red');
+      } else if (hash === 'win') {
+        state.mode = 'detective';
+        startDuel();
+        ['bug_title', 'bug_info', 'bug_privacy', 'bug_source_cta'].forEach(id => state.players.blue.fixedIds.add(id));
+        state.players.blue.finishSec = 18.4;
+        state.players.red.fixedIds.add('bug_title');
+        state.players.red.fixedIds.add('bug_info');
+        state.players.red.misses = 1;
+        updateTeamMeter('blue');
+        updateTeamMeter('red');
+        completeDuel('blue');
+        document.getElementById('resultModal').classList.remove('hidden');
+      }
+    })();
+  </script>
+</body>
+</html>
